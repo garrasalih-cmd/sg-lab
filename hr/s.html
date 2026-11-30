@@ -16,7 +16,38 @@
   <!-- المرحلة 0: انتظار -->
   <div id="v-wait" class="card center hidden"><h1>⏳</h1><h2 class="big">الحصة ستبدأ قريبًا</h2><p class="muted">ابقَ على هذه الصفحة، ستتغيّر تلقائيًا.</p></div>
 
-  <!-- مراحل لاحقة (غير مفعّلة بعد) -->
+  <!-- المرحلة 1: كلمة واحدة تصف صفنا اليوم (مجهولة) -->
+  <div id="v-word" class="card center hidden">
+    <h2 class="big">كلمة واحدة تصف صفّنا اليوم</h2>
+    <p class="muted">بدون اسمك — كلمة واحدة فقط (حتى 20 حرفًا)</p>
+    <input type="text" id="wordIn" maxlength="20" placeholder="اكتب كلمتك" autocomplete="off">
+    <div id="wordMsg" class="msg hidden"></div>
+    <p><button type="button" id="btnWord" class="btn block">إرسال الكلمة</button></p>
+  </div>
+  <div id="v-wordok" class="card center hidden"><h1>✅</h1><h2 class="big">وصلت كلمتك</h2><p class="muted">انظروا إلى الشاشة، ثم انتظروا الخطوة التالية.</p></div>
+
+  <!-- المرحلة 4: التصويت على بنود العقد (حتى 3 بنود، مرة واحدة) -->
+  <div id="v-vote" class="card hidden">
+    <h2 class="big center">صوّت لعقد الصف</h2>
+    <p class="muted center">اختر حتى 3 بنود فقط — لا يمكن التصويت إلا مرة واحدة</p>
+    <div id="voteList" class="chips"></div>
+    <div id="voteMsg" class="msg hidden"></div>
+    <p><button type="button" id="btnVote" class="btn block" disabled>إرسال تصويتي</button></p>
+  </div>
+  <div id="v-voteok" class="card center hidden"><h1>🗳️</h1><h2 class="big">وصل صوتك</h2><p class="muted">انظروا إلى الشاشة لمعرفة النتيجة.</p></div>
+
+  <!-- المرحلة 5: الالتزام الشخصي + الموافقة على العقد -->
+  <div id="v-commit" class="card hidden">
+    <h2 class="big center">عقد صفّنا</h2>
+    <ol id="contractList" class="contract"></ol>
+    <div class="q">هذا الأسبوع سأ… <span class="hint">(اختياري)</span></div>
+    <input type="text" id="pledgeIn" maxlength="150" placeholder="اكتب التزامك الشخصي" autocomplete="off">
+    <div id="commitMsg" class="msg hidden"></div>
+    <p><button type="button" id="btnCommit" class="btn block">أوافق على عقد الصف</button></p>
+  </div>
+  <div id="v-commitok" class="card center hidden"><h1>🤝</h1><h2 class="big">شكرًا، سُجّلت موافقتك</h2><p class="muted">انظروا إلى الشاشة.</p></div>
+
+  <!-- أي مرحلة غير معروفة -->
   <div id="v-soon" class="card center hidden"><h2 class="big">انتظر تعليمات المعلم</h2><p class="muted">ستظهر هنا الخطوة التالية تلقائيًا.</p></div>
 
   <!-- المرحلة 3: انظروا إلى الشاشة -->
