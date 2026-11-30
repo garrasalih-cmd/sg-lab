@@ -4,14 +4,16 @@ const API = self.SG_CONFIG.API, HR = API.replace(/\/api\/?$/, "/hr");
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
-let TOKEN = sessionStorage.getItem("hr_tok") || "";   // sessionStorage: يُمسح بإغلاق التبويب
+// جلسة المعلم نفسها من الموقع (localStorage.sg_token) فلا يُطلب الكود مرة ثانية؛ وإلا نستعمل رمز هذا التبويب
+const siteTok = () => { try { return localStorage.getItem("sg_token") || ""; } catch (e) { return ""; } };
+let TOKEN = sessionStorage.getItem("hr_tok") || siteTok();
 let cur = null, editId = null, pollTimer = null;
 
 // استدعاء الدالة hr بترويسة رمز المعلم
 async function call(method, path, body) {
   const r = await fetch(HR + path, { method, headers: { "Content-Type": "application/json", "x-sg-token": TOKEN },
     body: body === undefined ? undefined : JSON.stringify(body) });
-  if (r.status === 401) { logout(); throw new Error("auth"); }
+  if (r.status === 401) { sessionStorage.removeItem("hr_tok"); location.reload(); throw new Error("auth"); }
   return r.json();
 }
 
@@ -24,7 +26,7 @@ async function login() {
   if (!r.ok || j.role !== "teacher") return msg(j.message || "الكود غير صحيح.");
   TOKEN = j.token; sessionStorage.setItem("hr_tok", TOKEN); enter();
 }
-function logout() { sessionStorage.removeItem("hr_tok"); location.reload(); }
+function logout() { sessionStorage.removeItem("hr_tok"); TOKEN = ""; location.href = "../"; }   // الخروج يعيدك للموقع (جلسة الموقع لا تُمسّ)
 $("#btnLogin").onclick = login;
 $("#code").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
 $("#btnOut").onclick = logout;
@@ -33,7 +35,7 @@ async function boot() {
   if (!TOKEN) return $("#loginBox").classList.remove("hidden");
   try { const r = await fetch(API + "/me", { headers: { "x-sg-token": TOKEN } });
     const j = await r.json(); if (j.role === "teacher") return enter(); } catch (e) {}
-  sessionStorage.removeItem("hr_tok"); TOKEN = ""; $("#loginBox").classList.remove("hidden");
+  sessionStorage.removeItem("hr_tok"); TOKEN = ""; $("#loginBox").classList.remove("hidden");   // رمز غير صالح → نطلب الكود
 }
 async function enter() {
   $("#loginBox").classList.add("hidden"); $("#panel").classList.remove("hidden");

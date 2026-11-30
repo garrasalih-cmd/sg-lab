@@ -1,8 +1,9 @@
 /* =====================================================================
    حصص التربية والفعاليات — تبويب مستقل في الموقع
    • بطاقة «حصص التربية والفعاليات» أول بطاقة عند اختيار الصف + رابط في القائمة العلوية.
-   • صفحة معلومات فقط: بطاقات (نوع، عنوان، وصف، تاريخ، صف، حالة) مع فلتر الكل/حصص/فعاليات.
-   • لا يعرض أي رابط استمارة ولا بيانات طلاب. للمعلم فقط (بعد الدخول): زر لوحة الحصة وإدارة البطاقات.
+   • بطاقات الحصص (عنوان/حالة/وصف/صف/مدة) تظهر للجميع؛ التاريخ ورابط الاستمارة والفتح للمعلم فقط.
+   • الزائر عند الضغط على بطاقة يرى: «فتح هذه الحصة للمعلم فقط».
+   • البطاقات: نوع، عنوان، وصف، تاريخ، صف، حالة مع فلتر الكل/حصص/فعاليات + زر لوحة الحصة.
    • البيانات من الدالة hr في Supabase (جداول hr_*).
    • لإلغائه كلّه: احذف سطر <script src="js/60-hr.js"> من app.html.
    ===================================================================== */
@@ -32,6 +33,9 @@
     '.hrx-card h4{font-size:18px;margin:10px 0 6px}',
     '.hrx-card p{margin:0 0 8px;line-height:1.8}',
     '.hrx-meta{font-size:13px;color:var(--muted)}',
+    '.hrx-lock{margin-top:10px;padding:8px 12px;border-radius:10px;border:1px solid #ffb347;color:#ffb347;font-size:14px}',
+    'a.hrx-card{display:block;color:inherit;text-decoration:none}',
+    'a.hrx-card:hover{border-color:var(--cyan)}',
     '.hrx-empty{padding:16px;border:1px dashed var(--border-strong,var(--border));border-radius:var(--radius);color:var(--muted)}',
     '.hrx-tbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}',
     '.hrx-btn{font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid var(--border-strong,var(--border));background:none;color:var(--text);cursor:pointer;text-decoration:none}',
@@ -49,7 +53,7 @@
   /* ---------------- بناء الصفحة ---------------- */
   var sec = mk('section', 'section wrap pg-hide'); sec.id = ID;
   sec.appendChild(mk('h3', '', 'حصص التربية والفعاليات'));
-  sec.appendChild(mk('p', 'hrx-sub', 'معلومات عن حصص التربية والفعاليات في الصف: العنوان والموعد والحالة.'));
+  sec.appendChild(mk('p', 'hrx-sub', 'حصص التربية والفعاليات الخاصة بالصف: البطاقات ظاهرة للجميع، أما فتح الحصة والتفاصيل فللمعلم فقط.'));
   var tbar = mk('div', 'hrx-tbar'); tbar.style.display = 'none'; sec.appendChild(tbar);
   var chips = mk('div', 'hrx-chips');
   var kind = 'all';
@@ -66,6 +70,26 @@
   var cards = null;
   function draw() {
     grid.textContent = '';
+    if (window.SG_ROLE !== 'teacher') {          // غير المعلم: عناوين فقط، والضغط يعرض رسالة القفل
+      chips.style.display = '';
+      if (titles === null) { grid.appendChild(mk('div', 'hrx-empty', 'جارٍ التحميل…')); return; }
+      if (!titles.length) { grid.appendChild(mk('div', 'hrx-empty', 'لا توجد حصص أو فعاليات بعد.')); return; }
+      titles.forEach(function (c) {
+        if (kind !== 'all' && c.kind !== kind) return;
+        var d = mk('button', 'hrx-card'); d.type = 'button'; d.style.cssText = 'text-align:inherit;font:inherit;color:inherit;cursor:pointer;width:100%';
+        d.appendChild(mk('span', 'hrx-tag', c.kind === 'event' ? 'فعالية' : 'حصة تربية'));
+        d.appendChild(mk('span', 'hrx-tag' + (c.status === 'done' ? '' : ' up'), c.status === 'done' ? 'منتهية' : 'قادمة'));
+        d.appendChild(mk('h4', '', c.title));
+        if (c.descr) d.appendChild(mk('p', '', c.descr));
+        var meta = [c.grade && ('الصف ' + c.grade), c.duration_min && (c.duration_min + ' دقيقة')].filter(Boolean).join(' · ');
+        if (meta) d.appendChild(mk('div', 'hrx-meta', meta));
+        var lk = mk('div', 'hrx-lock', '🔒 هذه الحصة يراها المعلم فقط.'); lk.style.display = 'none'; lk.setAttribute('role', 'status'); d.appendChild(lk);
+        d.onclick = function () { lk.style.display = ''; };
+        grid.appendChild(d);
+      });
+      return;
+    }
+    chips.style.display = '';
     if (cards === null) { grid.appendChild(mk('div', 'hrx-empty', 'جارٍ التحميل…')); return; }
     var list = cards.filter(function (c) { return kind === 'all' || c.kind === kind; });
     if (errMsg) {
@@ -75,21 +99,34 @@
     }
     if (!list.length) { grid.appendChild(mk('div', 'hrx-empty', 'لا توجد بطاقات بعد.')); return; }
     list.forEach(function (c) {
-      var d = mk('div', 'hrx-card');
+      var d = mk(c.kind === 'event' ? 'div' : 'a', 'hrx-card');
+      if (c.kind !== 'event') { d.href = 'hr/t.html'; d.target = '_blank'; d.rel = 'noopener'; }
       d.appendChild(mk('span', 'hrx-tag', c.kind === 'event' ? 'فعالية' : 'حصة تربية'));
       d.appendChild(mk('span', 'hrx-tag' + (c.status === 'done' ? '' : ' up'), c.status === 'done' ? 'منتهية' : 'قادمة'));
       d.appendChild(mk('h4', '', c.title));
       if (c.descr) d.appendChild(mk('p', '', c.descr));
       var meta = [c.event_date, c.grade && ('الصف ' + c.grade), c.duration_min && (c.duration_min + ' دقيقة')].filter(Boolean).join(' · ');
       if (meta) d.appendChild(mk('div', 'hrx-meta', meta));
+      if (c.kind !== 'event') d.appendChild(mk('div', 'hrx-meta', 'اضغط لفتح لوحة الحصة ←'));
       grid.appendChild(d);
     });
   }
   var errMsg = '';
+  var titles = null;                              // عناوين عامة (للزائر)
+  function loadTitles() {
+    titles = null; draw();
+    getBase().then(function (b) { return fetch(b + '/titles', { cache: 'no-store' }); })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) { titles = j.titles || []; draw(); })
+      .catch(function () { titles = []; draw(); });
+  }
+  function token() { try { return localStorage.getItem('sg_token') || ''; } catch (e) { return ''; } }
   function load() {
     cards = null; errMsg = ''; draw();
     getBase().then(function (b) {
-      return fetch(b + '/cards', { cache: 'no-store' }).then(function (r) {
+      // الخادم نفسه يرفض غير المعلم (401)، فالقفل ليس شكليًا فقط
+      return fetch(b + '/t/cards', { cache: 'no-store', headers: { 'x-sg-token': token() } }).then(function (r) {
+        if (r.status === 401) throw new Error('انتهت الجلسة، سجّل الدخول من جديد');
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       });
@@ -112,7 +149,8 @@
     sec.classList.remove('pg-hide');
     document.body.dataset.pg = ID;
     $$('#navLinks a').forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + ID); });
-    teacherBar(); if (cards === null) load(); else draw();
+    teacherBar();
+    if (window.SG_ROLE !== 'teacher') loadTitles(); else if (cards === null) load(); else draw();
     window.scrollTo(0, 0);
     try { history.replaceState(null, '', '#' + ID); } catch (e) {}
   }
@@ -137,7 +175,7 @@
     if (g && !$('[data-hr-card]', g)) {
       var c = mk('a', 'calm-gcard'); c.href = '#' + ID; c.setAttribute('data-hr-card', '1');
       var n = mk('span', 'calm-gnum', '🎓');
-      var w = mk('span'), b = mk('b', '', 'حصص التربية والفعاليات'), s = mk('span', 's', 'حصص التربية والفعاليات في الصف');
+      var w = mk('span'), b = mk('b', '', 'حصص التربية والفعاليات'), s = mk('span', 's', window.SG_ROLE === 'teacher' ? 'حصص التربية والفعاليات في الصف' : '🔒 خاص بالمعلم · حصص التربية والفعاليات');
       w.append(b, s); c.append(n, w); g.insertBefore(c, g.firstChild);
     }
     var nl = $('#navLinks');
