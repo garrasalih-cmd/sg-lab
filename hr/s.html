@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استمارة الصف</title>
+<link rel="stylesheet" href="s.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- شاشة خطأ (رابط خاطئ أو إعدادات ناقصة) -->
+  <div id="v-error" class="card center hidden"><h2>تعذّر فتح الصفحة</h2><p id="errText" class="muted"></p></div>
+
+  <!-- المرحلة 0: انتظار -->
+  <div id="v-wait" class="card center hidden"><h1>⏳</h1><h2 class="big">الحصة ستبدأ قريبًا</h2><p class="muted">ابقَ على هذه الصفحة، ستتغيّر تلقائيًا.</p></div>
+
+  <!-- مراحل لاحقة (غير مفعّلة بعد) -->
+  <div id="v-soon" class="card center hidden"><h2 class="big">انتظر تعليمات المعلم</h2><p class="muted">ستظهر هنا الخطوة التالية تلقائيًا.</p></div>
+
+  <!-- المرحلة 3: انظروا إلى الشاشة -->
+  <div id="v-look" class="card center hidden"><h1>👀</h1><h2 class="big">انظروا إلى الشاشة</h2>
+    <button id="btnBack" class="btn alt hidden" type="button">لم أنهِ استمارتي — أكمل</button></div>
+
+  <!-- المرحلة 6: ختام -->
+  <div id="v-end" class="card center hidden"><h1>🌿</h1><h2 class="big">شكرًا لكم</h2></div>
+
+  <!-- بعد الإرسال -->
+  <div id="v-done" class="card center hidden"><h1>✅</h1><h2 class="big">شكرًا لك!</h2>
+    <p>تم إرسال إجابتك دون اسمك.</p>
+    <p id="careMsg" class="msg ok hidden"></p></div>
+
+  <!-- المرحلة 2: الاستمارة -->
+  <form id="v-form" class="hidden" autocomplete="off" novalidate>
+    <div class="card">
+      <div class="muted">الصفحة <span id="pgNum">1</span> من 4 — إجاباتك مجهولة</div>
+      <div class="progress"><i id="pgBar" style="width:25%"></i></div>
+
+      <!-- ===== الصفحة 1: عن الصف ===== -->
+      <section class="page" data-page="1">
+        <h2>عن صفّنا</h2>
+        <div class="block" data-skippable="1">
+          <div class="q">1. شيئان يعجبانني في صفنا <span class="hint">(مطلوب)</span></div>
+          <textarea name="q1" maxlength="300" placeholder="اكتب هنا..."></textarea>
+          <button type="button" class="skip">تخطّي هذا السؤال</button>
+        </div>
+        <div class="block" data-skippable="1">
+          <div class="q">2. شيء واحد يزعجني أو يصعّب عليّ التعلّم <span class="hint">(مطلوب)</span></div>
+          <textarea name="q2" maxlength="300" placeholder="اكتب هنا..."></textarea>
+          <button type="button" class="skip">تخطّي هذا السؤال</button>
+        </div>
+        <div class="q">3. بنود أقترحها لعقد الصف <span class="hint">(اختر ما تشاء)</span></div>
+        <div class="chips" id="q3box">
+          <label><input type="checkbox" name="q3" value="الالتزام بمواعيد الحصة">الالتزام بمواعيد الحصة</label>
+          <label><input type="checkbox" name="q3" value="احترام من يتكلم">احترام من يتكلم</label>
+          <label><input type="checkbox" name="q3" value="عدم السخرية">عدم السخرية</label>
+          <label><input type="checkbox" name="q3" value="الهاتف في الأوقات المسموحة فقط">الهاتف في الأوقات المسموحة فقط</label>
+          <label><input type="checkbox" name="q3" value="التعاون في الدراسة">التعاون في الدراسة</label>
+          <label><input type="checkbox" name="q3" value="نظافة الصف">نظافة الصف</label>
+        </div>
+        <div class="q">اقتراح آخر <span class="hint">(اختياري)</span></div>
+        <input type="text" name="q3_other" maxlength="200" placeholder="اقتراحك...">
+      </section>
+
+      <!-- ===== الصفحة 2: تقييمي لنفسي ===== -->
+      <section class="page hidden" data-page="2">
+        <h2>تقييمي لنفسي</h2>
+        <p class="muted">1 = قليل جدًا، 5 = ممتاز. يمكنك ترك أي سؤال.</p>
+        <div class="q">4. حضوري والتزامي بالمواعيد</div><div class="rating" data-name="s4"></div>
+        <div class="q">5. التزامي بالدراسة والواجبات</div><div class="rating" data-name="s5"></div>
+        <div class="q">6. احترامي لزملائي ومعلميّ</div><div class="rating" data-name="s6"></div>
+        <div class="q">7. مشاركتي في الحصص</div><div class="rating" data-name="s7"></div>
+        <div class="q">8. استعدادي لامتحانات البجروت (בגרות)</div><div class="rating" data-name="s8"></div>
+      </section>
+
+      <!-- ===== الصفحة 3: مستقبلي ودعمي ===== -->
+      <section class="page hidden" data-page="3">
+        <h2>مستقبلي ودعمي</h2>
+        <div class="q">9. أهم هدف لي في البجروت هذا العام <span class="hint">(يمكن تخطيه)</span></div>
+        <textarea name="q9" maxlength="300"></textarea>
+        <div class="q">10. المواد التي أحتاج دعمًا فيها <span class="hint">(اختر ما تشاء)</span></div>
+        <div class="chips">
+          <label><input type="checkbox" name="q10" value="الرياضيات">الرياضيات</label>
+          <label><input type="checkbox" name="q10" value="الإنجليزية">الإنجليزية</label>
+          <label><input type="checkbox" name="q10" value="العبرية">العبرية</label>
+          <label><input type="checkbox" name="q10" value="العربية">العربية</label>
+          <label><input type="checkbox" name="q10" value="الإلكترونيات والبرمجة">الإلكترونيات والبرمجة</label>
+          <label><input type="checkbox" name="q10" value="مواد أخرى">مواد أخرى</label>
+          <label><input type="checkbox" name="q10" value="لا أحتاج دعمًا">لا أحتاج دعمًا</label>
+        </div>
+        <div class="q">11. ما أحتاجه من المعلم أو الصف لأنجح</div>
+        <textarea name="q11" maxlength="300"></textarea>
+        <div class="q">12. ساعات دراستي الأسبوعية خارج المدرسة <span class="hint">(يمكن تخطيه)</span></div>
+        <div class="chips">
+          <label><input type="radio" name="q12" value="lt2">أقل من ساعتين</label>
+          <label><input type="radio" name="q12" value="2to5">من 2 إلى 5 ساعات</label>
+          <label><input type="radio" name="q12" value="5to10">من 5 إلى 10 ساعات</label>
+          <label><input type="radio" name="q12" value="gt10">أكثر من 10 ساعات</label>
+        </div>
+      </section>
+
+      <!-- ===== الصفحة 4: أنا ===== -->
+      <section class="page hidden" data-page="4">
+        <h2>أنا</h2>
+        <div class="q">13. كيف أشعر في المدرسة عمومًا؟</div>
+        <div class="rating" data-name="q13" data-faces="1"></div>
+        <div class="q">14. هل تحب أن يتحدث معك المربي أو المستشارة (יועצת)؟</div>
+        <div class="chips">
+          <label><input type="radio" name="q14" value="yes">نعم</label>
+          <label><input type="radio" name="q14" value="maybe">ربما</label>
+          <label><input type="radio" name="q14" value="no">لا</label>
+        </div>
+        <div id="nameBox" class="hidden">
+          <div class="q">اسمك الأول فقط <span class="hint">(اختياري تمامًا)</span></div>
+          <input type="text" name="q14_name" maxlength="30">
+        </div>
+      </section>
+
+      <div id="formMsg" class="msg hidden"></div>
+      <div class="row" style="margin-top:18px">
+        <button type="button" id="btnPrev" class="btn alt">السابق</button>
+        <button type="button" id="btnNext" class="btn">التالي</button>
+        <button type="submit" id="btnSend" class="btn hidden">إرسال</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script src="../config.js"></script>
+<script src="s.js"></script>
+</body>
+</html>

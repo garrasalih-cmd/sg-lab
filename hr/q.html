@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رمز الدخول</title>
+<link rel="stylesheet" href="s.css">
+<style>
+  #qrWrap{background:#fff;padding:18px;border-radius:16px;display:inline-block}
+  #qrCanvas{width:min(80vw,520px);height:auto;image-rendering:pixelated;display:block}
+  #url{direction:ltr;word-break:break-all;font-size:1rem;color:var(--muted)}
+  @media print{ .noprint{display:none!important} body{background:#fff} #qrCanvas{width:16cm} }
+</style>
+</head>
+<body>
+<div class="wrap center">
+  <h1>امسح الرمز للدخول</h1>
+  <div id="qrWrap"><canvas id="qrCanvas"></canvas></div>
+  <p id="url"></p>
+  <div class="row noprint">
+    <button id="btnPrint" class="btn">🖨️ طباعة</button>
+    <button id="btnPng" class="btn alt">⬇️ تحميل PNG</button>
+  </div>
+</div>
+<script src="qrcode.js"></script>
+<script>
+// ===== qr.html : رمز QR كبير لرابط الطالب =====
+const $ = s => document.querySelector(s);
+const getParam = n => new URLSearchParams(location.search).get(n);
+const isUuid = s => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(s || "");
+const s = getParam("s");
+if (!isUuid(s)) { document.body.textContent = "رابط غير صحيح — افتح هذه الصفحة من لوحة المعلم."; }
+else {
+  // رابط الطالب = نفس المجلد + student.html?s=...
+  const url = new URL("s.html?s=" + s, location.href).href;
+  $("#url").textContent = url;                         // الرابط نصًا تحت الرمز
+
+  const qr = qrcode(0, "M"); qr.addData(url); qr.make();   // 0 = اختيار الحجم تلقائيًا، M = تصحيح أخطاء متوسط
+  const n = qr.getModuleCount(), cell = 16, quiet = 4;     // حجم الخلية بالبكسل + هامش أبيض
+  const size = (n + quiet * 2) * cell;
+  const c = $("#qrCanvas"); c.width = c.height = size;
+  const g = c.getContext("2d");
+  g.fillStyle = "#fff"; g.fillRect(0, 0, size, size);      // خلفية بيضاء
+  g.fillStyle = "#000";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++)
+    if (qr.isDark(r, k)) g.fillRect((k + quiet) * cell, (r + quiet) * cell, cell, cell);
+
+  $("#btnPrint").onclick = () => window.print();
+  $("#btnPng").onclick = () => {                           // تحميل الصورة كملف PNG
+    const a = document.createElement("a"); a.download = "qr.png"; a.href = c.toDataURL("image/png"); a.click();
+  };
+}
+</script>
+</body>
+</html>

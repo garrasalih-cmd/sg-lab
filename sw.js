@@ -9,7 +9,7 @@ const CACHE = 'sg-private-v1', IMG = 'sg-private-img', VCACHE = 'sg-private-visi
 const SCOPE = new URL(self.registration.scope).pathname;           // مثل /sg-lab/
 const PUBLIC = new Set(['', 'index.html', '404.html', 'sw.js', 'config.js', 'manifest.webmanifest', 'logo.svg', 'logo-mark.svg',
   'favicon.svg', 'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'og-image.png']);
-const isPublic = rel => PUBLIC.has(rel) || /^icons\/[\w.-]+$/.test(rel);
+const isPublic = rel => PUBLIC.has(rel) || /^icons\/[\w.-]+$/.test(rel) || /^hr\/[\w.-]+$/.test(rel);   // hr/: صفحة الطالب العامة (QR)
 const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8',
   webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', webmanifest: 'application/manifest+json', txt: 'text/plain; charset=utf-8' };
 
