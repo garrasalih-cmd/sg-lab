@@ -1,8 +1,8 @@
 /* =====================================================================
    حصص التربية والفعاليات — تبويب مستقل في الموقع
    • بطاقة «حصص التربية والفعاليات» أول بطاقة عند اختيار الصف + رابط في القائمة العلوية.
-   • العنوان والشرح وعناوين البطاقات (فقط) تظهر للجميع؛ التفاصيل (وصف/تاريخ/صف/رابط) للمعلم فقط.
-   • الزائر عند الضغط على عنوان يرى: «هذه الحصة يراها المعلم فقط».
+   • بطاقات الحصص (عنوان/حالة/وصف/صف/مدة) تظهر للجميع؛ التاريخ ورابط الاستمارة والفتح للمعلم فقط.
+   • الزائر عند الضغط على بطاقة يرى: «فتح هذه الحصة للمعلم فقط».
    • البطاقات: نوع، عنوان، وصف، تاريخ، صف، حالة مع فلتر الكل/حصص/فعاليات + زر لوحة الحصة.
    • البيانات من الدالة hr في Supabase (جداول hr_*).
    • لإلغائه كلّه: احذف سطر <script src="js/60-hr.js"> من app.html.
@@ -50,7 +50,7 @@
   /* ---------------- بناء الصفحة ---------------- */
   var sec = mk('section', 'section wrap pg-hide'); sec.id = ID;
   sec.appendChild(mk('h3', '', 'حصص التربية والفعاليات'));
-  sec.appendChild(mk('p', 'hrx-sub', 'حصص التربية والفعاليات الخاصة بالصف: العناوين ظاهرة للجميع، أما التفاصيل والمواعيد فيراها المعلم فقط.'));
+  sec.appendChild(mk('p', 'hrx-sub', 'حصص التربية والفعاليات الخاصة بالصف: البطاقات ظاهرة للجميع، أما فتح الحصة والتفاصيل فللمعلم فقط.'));
   var tbar = mk('div', 'hrx-tbar'); tbar.style.display = 'none'; sec.appendChild(tbar);
   var chips = mk('div', 'hrx-chips');
   var kind = 'all';
@@ -68,17 +68,21 @@
   function draw() {
     grid.textContent = '';
     if (window.SG_ROLE !== 'teacher') {          // غير المعلم: عناوين فقط، والضغط يعرض رسالة القفل
-      chips.style.display = 'none';
+      chips.style.display = '';
       if (titles === null) { grid.appendChild(mk('div', 'hrx-empty', 'جارٍ التحميل…')); return; }
       if (!titles.length) { grid.appendChild(mk('div', 'hrx-empty', 'لا توجد حصص أو فعاليات بعد.')); return; }
       var msg = mk('div', 'hrx-empty', '🔒 هذه الحصة يراها المعلم فقط.'); msg.style.display = 'none'; msg.setAttribute('role', 'status');
       grid.appendChild(msg);
       titles.forEach(function (c) {
+        if (kind !== 'all' && c.kind !== kind) return;
         var d = mk('button', 'hrx-card'); d.type = 'button'; d.style.cssText = 'text-align:inherit;font:inherit;color:inherit;cursor:pointer;width:100%';
         d.appendChild(mk('span', 'hrx-tag', c.kind === 'event' ? 'فعالية' : 'حصة تربية'));
-        d.appendChild(mk('span', 'hrx-tag', '🔒 للمعلم فقط'));
+        d.appendChild(mk('span', 'hrx-tag' + (c.status === 'done' ? '' : ' up'), c.status === 'done' ? 'منتهية' : 'قادمة'));
         d.appendChild(mk('h4', '', c.title));
-        d.onclick = function () { msg.textContent = '🔒 «' + c.title + '»: هذه الحصة يراها المعلم فقط.'; msg.style.display = ''; msg.scrollIntoView({ block: 'nearest' }); };
+        if (c.descr) d.appendChild(mk('p', '', c.descr));
+        var meta = [c.grade && ('الصف ' + c.grade), c.duration_min && (c.duration_min + ' دقيقة')].filter(Boolean).join(' · ');
+        if (meta) d.appendChild(mk('div', 'hrx-meta', meta));
+        d.onclick = function () { msg.textContent = '🔒 «' + c.title + '»: فتح هذه الحصة للمعلم فقط.'; msg.style.display = ''; msg.scrollIntoView({ block: 'nearest' }); };
         grid.appendChild(d);
       });
       return;
