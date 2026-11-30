@@ -33,6 +33,9 @@
     '.hrx-card h4{font-size:18px;margin:10px 0 6px}',
     '.hrx-card p{margin:0 0 8px;line-height:1.8}',
     '.hrx-meta{font-size:13px;color:var(--muted)}',
+    '.hrx-lock{margin-top:10px;padding:8px 12px;border-radius:10px;border:1px solid #ffb347;color:#ffb347;font-size:14px}',
+    'a.hrx-card{display:block;color:inherit;text-decoration:none}',
+    'a.hrx-card:hover{border-color:var(--cyan)}',
     '.hrx-empty{padding:16px;border:1px dashed var(--border-strong,var(--border));border-radius:var(--radius);color:var(--muted)}',
     '.hrx-tbar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}',
     '.hrx-btn{font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;border:1px solid var(--border-strong,var(--border));background:none;color:var(--text);cursor:pointer;text-decoration:none}',
@@ -71,8 +74,6 @@
       chips.style.display = '';
       if (titles === null) { grid.appendChild(mk('div', 'hrx-empty', 'جارٍ التحميل…')); return; }
       if (!titles.length) { grid.appendChild(mk('div', 'hrx-empty', 'لا توجد حصص أو فعاليات بعد.')); return; }
-      var msg = mk('div', 'hrx-empty', '🔒 هذه الحصة يراها المعلم فقط.'); msg.style.display = 'none'; msg.setAttribute('role', 'status');
-      grid.appendChild(msg);
       titles.forEach(function (c) {
         if (kind !== 'all' && c.kind !== kind) return;
         var d = mk('button', 'hrx-card'); d.type = 'button'; d.style.cssText = 'text-align:inherit;font:inherit;color:inherit;cursor:pointer;width:100%';
@@ -82,7 +83,8 @@
         if (c.descr) d.appendChild(mk('p', '', c.descr));
         var meta = [c.grade && ('الصف ' + c.grade), c.duration_min && (c.duration_min + ' دقيقة')].filter(Boolean).join(' · ');
         if (meta) d.appendChild(mk('div', 'hrx-meta', meta));
-        d.onclick = function () { msg.textContent = '🔒 «' + c.title + '»: فتح هذه الحصة للمعلم فقط.'; msg.style.display = ''; msg.scrollIntoView({ block: 'nearest' }); };
+        var lk = mk('div', 'hrx-lock', '🔒 هذه الحصة يراها المعلم فقط.'); lk.style.display = 'none'; lk.setAttribute('role', 'status'); d.appendChild(lk);
+        d.onclick = function () { lk.style.display = ''; };
         grid.appendChild(d);
       });
       return;
@@ -97,13 +99,15 @@
     }
     if (!list.length) { grid.appendChild(mk('div', 'hrx-empty', 'لا توجد بطاقات بعد.')); return; }
     list.forEach(function (c) {
-      var d = mk('div', 'hrx-card');
+      var d = mk(c.kind === 'event' ? 'div' : 'a', 'hrx-card');
+      if (c.kind !== 'event') { d.href = 'hr/t.html'; d.target = '_blank'; d.rel = 'noopener'; }
       d.appendChild(mk('span', 'hrx-tag', c.kind === 'event' ? 'فعالية' : 'حصة تربية'));
       d.appendChild(mk('span', 'hrx-tag' + (c.status === 'done' ? '' : ' up'), c.status === 'done' ? 'منتهية' : 'قادمة'));
       d.appendChild(mk('h4', '', c.title));
       if (c.descr) d.appendChild(mk('p', '', c.descr));
       var meta = [c.event_date, c.grade && ('الصف ' + c.grade), c.duration_min && (c.duration_min + ' دقيقة')].filter(Boolean).join(' · ');
       if (meta) d.appendChild(mk('div', 'hrx-meta', meta));
+      if (c.kind !== 'event') d.appendChild(mk('div', 'hrx-meta', 'اضغط لفتح لوحة الحصة ←'));
       grid.appendChild(d);
     });
   }
