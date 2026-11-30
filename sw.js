@@ -7,7 +7,7 @@ const API = self.SG_CONFIG.API;
 const PUB = API.replace(/\/api\/?$/, '/pub');                                    // وضع الزائر: دالة pub (قراءة فقط، بلا جلسة)
 const CACHE = 'sg-private-v1', IMG = 'sg-private-img', VCACHE = 'sg-private-visitor', VIMG = 'sg-private-vimg';
 const SCOPE = new URL(self.registration.scope).pathname;           // مثل /sg-lab/
-const PUBLIC = new Set(['', 'index.html', '404.html', 'sw.js', 'config.js', 'manifest.webmanifest', 'logo.svg', 'logo-mark.svg', 'splash.svg', 'splash-wide.svg',
+const PUBLIC = new Set(['', 'index.html', '404.html', 'sw.js', 'config.js', 'manifest.webmanifest', 'logo.svg', 'logo-mark.svg', 'splash.svg', 'splash-wide.svg', 'splash-bg.svg', 'splash-bg-wide.svg',
   'favicon.svg', 'favicon-16.png', 'favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'og-image.png']);
 const isPublic = rel => PUBLIC.has(rel) || /^icons\/[\w.-]+$/.test(rel) || /^hr\/[\w.-]+$/.test(rel);   // hr/: صفحة الطالب العامة (QR)
 const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8',
@@ -38,7 +38,7 @@ async function fromServer(rel, tok) {
 /* منع وميض الواجهة القديمة: يُحقن في <head> من app.html شاشة داكنة بالشعار تغطي الصفحة حتى يكتمل التحميل
    (بعد تشغيل طبقات التصميم الجديدة)، ثم تُزال حين تهدأ الصفحة 0.8 ث بعد اكتمال التحميل. صمام أمان: تزول تلقائياً بعد 12 ثانية (للشبكات/الأجهزة البطيئة كالتطبيق) مهما حدث. */
 const GUARD = '<style id="sg-hide">body{visibility:hidden!important}html{background:#070a10}'
-  + 'html::before{content:"";position:fixed;inset:0;z-index:2147483647;background:#04070d url(splash.svg) center/cover no-repeat}@media (orientation:landscape){html::before{background-image:url(splash-wide.svg)}}</style>'
+  + 'html::before{content:"";position:fixed;inset:0;z-index:2147483647;background:url(splash.svg) center/contain no-repeat,url(splash-bg.svg) center/cover no-repeat,#04070d}@media (orientation:landscape){html::before{background-image:url(splash-wide.svg),url(splash-bg-wide.svg)}}</style>'
   + '<script>(function(){var d=0,t,l=0,mo;'
   + 'function s(){if(d)return;d=1;try{mo&&mo.disconnect()}catch(e){}var e=document.getElementById("sg-hide");if(e)e.remove()}'
   + 'function arm(){clearTimeout(t);t=setTimeout(s,800)}'
