@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة الحصص — المعلم</title>
+<link rel="stylesheet" href="s.css">
+</head>
+<body class="teacher">
+<div class="wrap">
+
+  <!-- دخول المعلم: نفس كود المعلم الذي تدخل به موقعك -->
+  <div id="loginBox" class="card hidden">
+    <h1>دخول المعلم</h1>
+    <div class="q">كود المعلم</div><input id="code" type="password" autocomplete="current-password">
+    <div id="loginMsg" class="msg hidden"></div>
+    <p><button id="btnLogin" class="btn block">دخول</button></p>
+  </div>
+
+  <div id="panel" class="hidden">
+    <div class="row private" style="margin-bottom:12px">
+      <button id="tabSess" class="btn">لوحة الحصة</button>
+      <button id="tabCards" class="btn alt">بطاقات الحصص والفعاليات</button>
+      <button id="btnOut" class="btn alt">خروج</button>
+    </div>
+
+    <!-- ================= لوحة الحصة ================= -->
+    <div id="sessView">
+      <div class="card private" id="controls">
+        <div class="row">
+          <select id="sessSel"></select>
+          <button id="btnNew" class="btn alt">+ حصة جديدة</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div><span class="muted">عدد طلاب الصف</span><input id="classSize" type="number" min="0" max="60"></div>
+          <div><span class="muted">اسم الحصة</span><input id="title" type="text" maxlength="60"></div>
+        </div>
+        <h2 style="margin-top:16px">مرحلة الحصة</h2>
+        <div class="stages" id="stages"></div>
+        <div class="timer" id="timer">--:--</div>
+        <div class="row">
+          <button id="btnCopy" class="btn alt">نسخ رابط الطالب</button>
+          <a id="btnQr" class="btn alt" target="_blank" rel="noopener">فتح رمز QR</a>
+        </div>
+        <p style="margin-top:12px"><button id="btnDel" class="btn danger">حذف بيانات هذه الحصة</button></p>
+      </div>
+
+      <p class="center"><button id="btnProj" class="btn alt">🖥️ وضع البروجيكتور (يخفي كل ما هو خاص)</button></p>
+
+      <div class="card"><h2>عدد المجيبين</h2>
+        <div class="big" id="count">0</div>
+        <div class="bar"><i id="countBar" style="width:0"></i><b id="countPct"></b></div></div>
+      <div class="card"><h2>متوسط كل مقياس (من 5)</h2><div id="avgs"></div></div>
+      <div class="card"><h2>أكثر البنود اقتراحًا</h2><div id="top"></div></div>
+      <div class="card"><h2>ما يزعجنا (الإجابات التي اخترتُ عرضها)</h2><div id="shown"></div></div>
+
+      <div class="card private"><h2>🔒 مراجعة «ما يزعجني» — اختر ما يُعرض</h2><div id="q2list"></div></div>
+      <div class="card private"><h2>🔒 مراجعة «ما يعجبني»</h2><div id="q1list"></div></div>
+      <div class="card private"><h2>🔒 اقتراحات حرّة للعقد</h2><div id="q3list"></div></div>
+      <div class="card private"><h2>🔒 حساسة: شعور منخفض وطلبات حديث</h2><div id="sens"></div></div>
+    </div>
+
+    <!-- ================= البطاقات (الجزء 1) ================= -->
+    <div id="cardsView" class="hidden">
+      <div class="card private">
+        <h2 id="formTitle">إضافة بطاقة</h2>
+        <div class="row">
+          <select id="cKind"><option value="lesson">حصة تربية</option><option value="event">فعالية</option></select>
+          <select id="cStatus"><option value="upcoming">قادمة</option><option value="done">منتهية</option></select>
+        </div>
+        <div class="q">العنوان</div><input id="cTitle" type="text" maxlength="120">
+        <div class="q">وصف قصير</div><textarea id="cDescr" maxlength="400"></textarea>
+        <div class="row">
+          <div><span class="muted">التاريخ</span><input id="cDate" type="date"></div>
+          <div><span class="muted">الصف</span><input id="cGrade" type="text" maxlength="30"></div>
+          <div><span class="muted">المدة (دقيقة)</span><input id="cDur" type="number" min="0" max="600"></div>
+        </div>
+        <div class="q">رابط الاستمارة الخارجي <span class="hint">(لا يراه الزائر)</span></div>
+        <input id="cUrl" type="text" dir="ltr" maxlength="500">
+        <div class="row" style="margin-top:12px">
+          <button id="btnSaveCard" class="btn">حفظ</button>
+          <button id="btnCancelCard" class="btn alt hidden">إلغاء التعديل</button>
+        </div>
+      </div>
+      <div id="cardList"></div>
+    </div>
+  </div>
+</div>
+<script src="../config.js"></script>
+<script src="t.js"></script>
+</body>
+</html>

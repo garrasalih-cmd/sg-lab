@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>حصص التربية والفعاليات</title>
+<link rel="stylesheet" href="s.css"></head>
+<body><div class="wrap">
+<h1>حصص التربية والفعاليات</h1>
+<div class="row" id="flt">
+  <button class="btn" data-k="all">الكل</button><button class="btn alt" data-k="lesson">حصص</button><button class="btn alt" data-k="event">فعاليات</button>
+</div>
+<div id="list" style="margin-top:12px"></div>
+</div>
+<script src="../config.js"></script>
+<script>
+// صفحة معلومات فقط: تقرأ البطاقات من الدالة hr (بدون رابط الاستمارة وبدون أي بيانات طلاب)
+const HR = self.SG_CONFIG.API.replace(/\/api\/?$/, "/hr"); let cards = [], k = "all";
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+function draw() {
+  const box = document.getElementById("list"); box.textContent = "";
+  cards.filter(c => k === "all" || c.kind === k).forEach(c => {
+    const d = el("div", "card");
+    d.append(el("span", "tag", c.kind === "event" ? "فعالية" : "حصة تربية"), el("span", "tag", c.status === "done" ? "منتهية" : "قادمة"),
+      el("h2", "", c.title)); if (c.descr) d.appendChild(el("p", "", c.descr));
+    d.appendChild(el("div", "muted", [c.event_date, c.grade && ("الصف " + c.grade), c.duration_min && (c.duration_min + " دقيقة")].filter(Boolean).join(" · ")));
+    box.appendChild(d);
+  });
+}
+document.querySelectorAll("#flt .btn").forEach(b => b.onclick = () => { k = b.dataset.k; document.querySelectorAll("#flt .btn").forEach(x => x.className = "btn alt"); b.className = "btn"; draw(); });
+fetch(HR + "/cards").then(r => r.json()).then(j => { cards = j.cards || []; draw(); });
+</script></body></html>
