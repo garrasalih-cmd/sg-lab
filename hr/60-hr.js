@@ -18,6 +18,8 @@
 
   /* ---------------- CSS (بمتغيرات الموقع نفسها) ---------------- */
   var css = [
+    '#hrlessons{min-height:60vh;display:block}',
+    '#hrlessons:not(.pg-hide){display:block!important;opacity:1!important;visibility:visible!important}',
     '.hrx-sub{color:var(--muted);margin:0 0 16px}',
     '.hrx-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}',
     '.hrx-chip{font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer}',
@@ -37,22 +39,18 @@
   ].join('\n');
   var st = mk('style'); st.id = 'hrx-css'; st.textContent = css; document.head.appendChild(st);
 
-  /* ---------------- عنوان الدالة hr (من config.js) ---------------- */
-  var hrBase = null;
+  /* ---------------- عنوان الدالة hr ---------------- */
+  var FALLBACK = 'https://zlfceiglvqnoqlgwtgnq.supabase.co/functions/v1/hr';   // عنوان عام (ليس سرًّا)
   function getBase() {
-    if (hrBase) return Promise.resolve(hrBase);
     var c = window.SG_CONFIG && window.SG_CONFIG.API;
-    var p = c ? Promise.resolve(c) : fetch('config.js').then(function (r) { return r.text(); }).then(function (t) {
-      var m = t.match(/API:\s*['"]([^'"]+)['"]/); return m ? m[1] : null;
-    });
-    return p.then(function (api) { hrBase = api ? api.replace(/\/api\/?$/, '/hr') : null; return hrBase; });
+    return Promise.resolve(c && /^https?:/.test(c) ? c.replace(/\/api\/?$/, '/hr') : FALLBACK);
   }
 
   /* ---------------- بناء الصفحة ---------------- */
   var sec = mk('section', 'section wrap pg-hide'); sec.id = ID;
   sec.appendChild(mk('h3', '', 'حصص التربية والفعاليات'));
   sec.appendChild(mk('p', 'hrx-sub', 'معلومات عن حصص التربية والفعاليات في الصف: العنوان والموعد والحالة.'));
-  var tbar = mk('div', 'hrx-tbar'); tbar.hidden = true; sec.appendChild(tbar);
+  var tbar = mk('div', 'hrx-tbar'); tbar.style.display = 'none'; sec.appendChild(tbar);
   var chips = mk('div', 'hrx-chips');
   var kind = 'all';
   [['all', 'الكل'], ['lesson', 'حصص'], ['event', 'فعاليات']].forEach(function (k) {
@@ -70,6 +68,11 @@
     grid.textContent = '';
     if (cards === null) { grid.appendChild(mk('div', 'hrx-empty', 'جارٍ التحميل…')); return; }
     var list = cards.filter(function (c) { return kind === 'all' || c.kind === kind; });
+    if (errMsg) {
+      var er = mk('div', 'hrx-empty', 'تعذّر تحميل البطاقات (' + errMsg + '). ');
+      var rb = mk('button', 'hrx-btn', 'إعادة المحاولة'); rb.type = 'button'; rb.onclick = load; er.appendChild(rb);
+      grid.appendChild(er); return;
+    }
     if (!list.length) { grid.appendChild(mk('div', 'hrx-empty', 'لا توجد بطاقات بعد.')); return; }
     list.forEach(function (c) {
       var d = mk('div', 'hrx-card');
@@ -82,19 +85,23 @@
       grid.appendChild(d);
     });
   }
+  var errMsg = '';
   function load() {
+    cards = null; errMsg = ''; draw();
     getBase().then(function (b) {
-      if (!b) throw 0;
-      return fetch(b + '/cards', { cache: 'no-store' }).then(function (r) { return r.json(); });
+      return fetch(b + '/cards', { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
     }).then(function (j) { cards = j.cards || []; draw(); })
-      .catch(function () { cards = []; draw(); });
+      .catch(function (e) { cards = []; errMsg = String(e && e.message || e); draw(); });
   }
 
   /* أدوات المعلم: تظهر فقط عند الدخول كمعلم (window.SG_ROLE من 20-auth-ui.js) */
   function teacherBar() {
     tbar.textContent = '';
-    if (window.SG_ROLE !== 'teacher') { tbar.hidden = true; return; }
-    tbar.hidden = false;
+    if (window.SG_ROLE !== 'teacher') { tbar.style.display = 'none'; return; }
+    tbar.style.display = 'flex';
     var a = mk('a', 'hrx-btn', '⚙️ لوحة الحصة وإدارة البطاقات'); a.href = 'hr/t.html'; a.target = '_blank'; a.rel = 'noopener'; tbar.appendChild(a);
   }
 
