@@ -54,9 +54,9 @@ input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(58,214,255,.14)}
 .foot{margin-top:18px;text-align:center;color:#5b6a82;font-size:.78rem}
 .spin{display:inline-block;width:15px;height:15px;border:2px solid rgba(4,20,28,.35);border-top-color:#04141c;border-radius:50%;animation:s .7s linear infinite;vertical-align:-2px;margin-inline-start:8px}
 @keyframes s{to{transform:rotate(360deg)}}
-/* شاشة الإقلاع: صورة كاملة الشاشة (بوصلة + أيقونات التعليم والإلكترونيات والقيم + الاسم)؛ طولية للهاتف وعريضة للشاشات الأفقية */
-.boot{position:fixed;inset:0;background:#04070d url(splash.svg) center/cover no-repeat;z-index:9;transition:opacity .45s}
-@media (orientation:landscape){.boot{background-image:url(splash-wide.svg)}}
+/* الرسم الأمامي يُعرض كاملاً دون قص (contain) فوق خلفية دارات تملأ الشاشة (cover)؛ شاشة الإقلاع: صورة كاملة الشاشة (بوصلة + أيقونات التعليم والإلكترونيات والقيم + الاسم)؛ طولية للهاتف وعريضة للشاشات الأفقية */
+.boot{position:fixed;inset:0;background:url(splash.svg) center/contain no-repeat,url(splash-bg.svg) center/cover no-repeat,#04070d;z-index:9;transition:opacity .45s}
+@media (orientation:landscape){.boot{background-image:url(splash-wide.svg),url(splash-bg-wide.svg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
 </head>
