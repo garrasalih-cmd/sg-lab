@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عقد الصف</title>
+<link rel="stylesheet" href="s.css">
+<style>
+  /* ورقة العقد: نصّ كبير وإطار بسيط، مناسبة للطباعة على A4 وللحفظ كـ PDF */
+  .sheet{background:#fff;border:4px double var(--main);border-radius:18px;padding:34px 28px;margin:12px auto;max-width:760px}
+  .sheet h1{text-align:center;font-size:2rem;margin:.1em 0}
+  .sheet .sub{text-align:center;color:var(--muted)}
+  .sheet ol{margin:24px 0;padding-inline-start:1.6em;font-size:1.35rem}
+  .sheet li{margin:14px 0;font-weight:700}
+  .sheet .meta{display:flex;justify-content:space-between;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+  .noprint{text-align:center;margin:14px 0}
+  @media print{
+    body{background:#fff}.noprint{display:none!important}
+    .sheet{border-color:#000;box-shadow:none;margin:0;max-width:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" style="max-width:820px">
+  <div id="msg" class="card center hidden"></div>
+  <div id="sheet" class="sheet hidden">
+    <h1>🤝 عقد صفّنا</h1>
+    <p class="sub" id="title"></p>
+    <p class="center">نحن طلاب الصف نلتزم معًا بالبنود التالية:</p>
+    <ol id="items"></ol>
+    <div class="meta"><span id="agreed"></span><span id="date"></span></div>
+  </div>
+  <div class="noprint" id="actions">
+    <button id="btnPrint" class="btn">🖨️ طباعة / حفظ PDF</button>
+    <p class="muted">في نافذة الطباعة اختر «حفظ كـ PDF» لحفظ العقد كملف.</p>
+  </div>
+</div>
+<script src="../config.js"></script>
+<script>
+// ===== contract.html : العقد النهائي (للمعلم فقط) =====
+// يقرأ بنود العقد (أعلى 5 بنود تصويتًا) من الدالة hr بجلسة المعلم نفسها.
+const API = self.SG_CONFIG.API, HR = API.replace(/\/api\/?$/, "/hr");
+const $ = s => document.querySelector(s);
+const s = new URLSearchParams(location.search).get("s");
+const tok = sessionStorage.getItem("hr_tok") || (function () { try { return localStorage.getItem("sg_token") || ""; } catch (e) { return ""; } })();
+function note(t) { const m = $("#msg"); m.textContent = t; m.classList.remove("hidden"); $("#actions").classList.add("hidden"); }
+(async function () {
+  if (!/^[0-9a-f-]{36}$/i.test(s || "")) return note("افتح هذه الصفحة من لوحة المعلم.");
+  if (!tok) return note("سجّل الدخول كمعلم من لوحة الحصص أولًا.");
+  try {
+    const r = await fetch(HR + "/t/contract?s=" + s, { headers: { "x-sg-token": tok } });
+    if (r.status === 401) return note("انتهت الجلسة. افتح لوحة الحصص وسجّل الدخول من جديد.");
+    if (!r.ok) return note("تعذّر تحميل العقد.");
+    const j = await r.json();
+    $("#title").textContent = j.title || "";
+    const ol = $("#items"); (j.items || []).forEach(t => { const li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
+    if (!(j.items || []).length) { const li = document.createElement("li"); li.textContent = "لم يُحدَّد أي بند بعد (لا توجد أصوات)."; ol.appendChild(li); }
+    $("#agreed").textContent = "عدد الموافقين: " + j.agreed + (j.class_size ? " من " + j.class_size : "");
+    $("#date").textContent = new Date(j.created_at).toLocaleDateString("ar");
+    $("#sheet").classList.remove("hidden");
+  } catch (e) { note("لا يوجد اتصال بالإنترنت."); }
+})();
+$("#btnPrint").onclick = () => window.print();
+</script>
+</body>
+</html>

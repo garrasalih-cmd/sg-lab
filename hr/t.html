@@ -48,6 +48,23 @@
 
       <p class="center"><button id="btnProj" class="btn alt">🖥️ وضع البروجيكتور (يخفي كل ما هو خاص)</button></p>
 
+      <!-- المرحلة 1: سحابة الكلمات (الكلمات المخفية لا تظهر هنا) -->
+      <div class="card"><h2>☁️ كلمة تصف صفّنا اليوم <span class="muted" id="wordCount"></span></h2><div class="cloud" id="cloud"></div></div>
+      <div class="card private"><h2>🔒 مراجعة الكلمات — اضغط لإخفاء/إظهار</h2><div id="wordList"></div></div>
+
+      <!-- المرحلة 4: التصويت على بنود العقد -->
+      <div class="card private"><h2>🔒 بنود العقد (6 إلى 8 بنود)</h2>
+        <div class="row"><input id="optIn" type="text" maxlength="120" placeholder="اكتب بندًا ثم اضغط إضافة">
+          <button id="btnOpt" class="btn alt" style="flex:0 0 auto">إضافة</button></div>
+        <div id="optMsg" class="msg hidden"></div></div>
+      <div class="card"><h2>🗳️ نتائج التصويت <span class="muted" id="voterCount"></span></h2><div id="votes"></div></div>
+
+      <!-- المرحلة 5: الالتزام والعقد -->
+      <div class="card"><h2>🤝 الموافقون على العقد</h2><div class="big" id="agreed">0</div>
+        <div class="bar"><i id="agreedBar" style="width:0"></i><b id="agreedPct"></b></div>
+        <p class="private"><a id="btnContract" class="btn" target="_blank" rel="noopener">📄 فتح العقد للطباعة / PDF</a></p></div>
+      <div class="card private"><h2>🔒 التزامات الطلاب «هذا الأسبوع سأ…»</h2><div id="pledges"></div></div>
+
       <div class="card"><h2>عدد المجيبين</h2>
         <div class="big" id="count">0</div>
         <div class="bar"><i id="countBar" style="width:0"></i><b id="countPct"></b></div></div>

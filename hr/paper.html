@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استمارة ورقية احتياطية</title>
+<style>
+  /* استمارة ورقية بنفس الأسئلة الـ14، تُطبع على ورقتين A4 (بلا اسم — مجهولة) */
+  body{font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;color:#000;margin:0;padding:18px;line-height:1.7;font-size:15px}
+  h1{text-align:center;font-size:22px;margin:0 0 4px}.sub{text-align:center;margin:0 0 14px}
+  .q{font-weight:700;margin:14px 0 4px}.ln{border-bottom:1px solid #000;height:26px;margin:2px 0}
+  .opts span{display:inline-block;margin:2px 14px 2px 0}.opts span:before{content:"☐ "}
+  .sc span{display:inline-block;margin:0 10px;border:1px solid #000;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center}
+  .pg{page-break-before:always}.noprint{text-align:center;margin-bottom:12px}
+  @media print{.noprint{display:none}}
+</style>
+</head>
+<body>
+<div class="noprint"><button onclick="print()" style="font:inherit;padding:10px 20px">🖨️ طباعة</button></div>
+<h1>استمارة صفّنا — أين نحن وإلى أين؟</h1>
+<p class="sub">إجاباتك مجهولة — لا تكتب اسمك. يمكنك ترك أي سؤال.</p>
+
+<h3>الصفحة 1: عن صفّنا</h3>
+<div class="q">1. شيئان يعجبانني في صفنا</div><div class="ln"></div><div class="ln"></div>
+<div class="q">2. شيء واحد يزعجني أو يصعّب عليّ التعلّم</div><div class="ln"></div><div class="ln"></div>
+<div class="q">3. بنود أقترحها لعقد الصف (ضع علامة)</div>
+<div class="opts"><span>الالتزام بمواعيد الحصة</span><span>احترام من يتكلم</span><span>عدم السخرية</span><span>الهاتف في الأوقات المسموحة فقط</span><span>التعاون في الدراسة</span><span>نظافة الصف</span></div>
+<div class="q">اقتراح آخر:</div><div class="ln"></div>
+
+<h3 class="pg">الصفحة 2: تقييمي لنفسي (1 = قليل جدًا، 5 = ممتاز)</h3>
+<div class="q">4. حضوري والتزامي بالمواعيد</div><div class="sc"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+<div class="q">5. التزامي بالدراسة والواجبات</div><div class="sc"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+<div class="q">6. احترامي لزملائي ومعلميّ</div><div class="sc"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+<div class="q">7. مشاركتي في الحصص</div><div class="sc"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+<div class="q">8. استعدادي لامتحانات البجروت (בגרות)</div><div class="sc"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+
+<h3>الصفحة 3: مستقبلي ودعمي</h3>
+<div class="q">9. أهم هدف لي في البجروت هذا العام (يمكن تخطيه)</div><div class="ln"></div><div class="ln"></div>
+<div class="q">10. المواد التي أحتاج دعمًا فيها</div>
+<div class="opts"><span>الرياضيات</span><span>الإنجليزية</span><span>العبرية</span><span>العربية</span><span>الإلكترونيات والبرمجة</span><span>مواد أخرى</span><span>لا أحتاج دعمًا</span></div>
+<div class="q">11. ما أحتاجه من المعلم أو الصف لأنجح</div><div class="ln"></div><div class="ln"></div>
+<div class="q">12. ساعات دراستي الأسبوعية خارج المدرسة (يمكن تخطيه)</div>
+<div class="opts"><span>أقل من ساعتين</span><span>من 2 إلى 5</span><span>من 5 إلى 10</span><span>أكثر من 10</span></div>
+
+<h3>الصفحة 4: أنا</h3>
+<div class="q">13. كيف أشعر في المدرسة عمومًا؟</div><div class="sc"><span>😞</span><span>🙁</span><span>😐</span><span>🙂</span><span>😄</span></div>
+<div class="q">14. هل تحب أن يتحدث معك المربي أو المستشارة (יועצת)؟</div>
+<div class="opts"><span>نعم</span><span>ربما</span><span>لا</span></div>
+<div class="q">إن اخترت «نعم» يمكنك كتابة اسمك الأول (اختياري تمامًا):</div><div class="ln"></div>
+</body>
+</html>

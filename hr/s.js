@@ -13,12 +13,24 @@ const sessionId = getParam("s");           // رقم الحصة من رابط QR
 const KEY_DRAFT = "f_draft_" + sessionId;  // مفتاح حفظ المسودة في الهاتف
 const KEY_TOKEN = "f_token_" + sessionId;  // رمز عشوائي لمنع الإرسال المزدوج
 const KEY_DONE  = "f_done_"  + sessionId;  // علامة: أُرسلت الإجابة
+const KEY_WORD  = "f_word_"  + sessionId;  // علامة: أُرسلت الكلمة (المرحلة 1)
+const KEY_VOTE  = "f_vote_"  + sessionId;  // علامة: تم التصويت (المرحلة 4)
+const KEY_COMMIT= "f_commit_"+ sessionId;  // علامة: وافق على العقد (المرحلة 5)
 
 let stage = 0;          // المرحلة الحالية
+let options = [];       // بنود التصويت (المرحلة 4)
+let contract = [];      // بنود العقد النهائية (المرحلة 5)
+// رمز عشوائي يبقى في هذا المتصفح: يمنع التكرار (ليس حماية مطلقة: من يمسح بيانات المتصفح يستطيع الإرسال ثانية)
+function getToken() {
+  let tk = localStorage.getItem(KEY_TOKEN);
+  if (!tk) { tk = crypto.randomUUID(); localStorage.setItem(KEY_TOKEN, tk); }
+  return tk;
+}
+const flag = k => localStorage.getItem(k) === "1";
 let page = 1;           // صفحة الاستمارة الحالية (1-4)
 let wantForm = false;   // طالب لم يُنهِ استمارته ويريد العودة في المرحلة 3
 
-const views = ["error","wait","soon","look","end","done"].map(n => "v-" + n);
+const views = ["error","wait","soon","look","end","done","word","wordok","vote","voteok","commit","commitok"].map(n => "v-" + n);
 function show(id) {  // إظهار شاشة واحدة وإخفاء الباقي
   [...views, "v-form"].forEach(v => $("#" + v).classList.toggle("hidden", v !== id));
 }
@@ -28,6 +40,9 @@ function fail(t) { $("#errText").textContent = t; show("v-error"); }
 function render() {
   const done = localStorage.getItem(KEY_DONE) === "1";
   if (stage === 0) return show("v-wait");
+  if (stage === 1) return show(flag(KEY_WORD) ? "v-wordok" : "v-word");
+  if (stage === 4) { buildVoteList(); return show(flag(KEY_VOTE) ? "v-voteok" : "v-vote"); }
+  if (stage === 5) { buildContract(); return show(flag(KEY_COMMIT) ? "v-commitok" : "v-commit"); }
   if (stage === 6) return show("v-end");
   if (stage === 2) return done ? show("v-done") : show("v-form");
   if (stage === 3) {
@@ -35,7 +50,7 @@ function render() {
     $("#btnBack").classList.toggle("hidden", done); // زر العودة لمن لم يرسل
     return show("v-look");
   }
-  show("v-soon"); // المراحل 1، 4، 5 تُضاف في مرحلة لاحقة
+  show("v-soon");
 }
 
 // ---------- قراءة حالة الحصة بالاستطلاع ----------
@@ -44,10 +59,13 @@ async function loadState() {
     const r = await fetch(HR + "/state?s=" + sessionId, { cache: "no-store" });
     if (r.status === 404 || r.status === 400) return fail("الرابط غير صحيح أو انتهت الحصة.");
     const data = await r.json();
-    if (data.stage !== stage || !loaded) { stage = data.stage; loaded = true; render(); }
+    const sig = JSON.stringify([data.stage, data.options || null, data.contract || null]);
+    if (sig !== lastSig || !loaded) {   // نعيد الرسم فقط عند تغيّر المرحلة أو البنود
+      lastSig = sig; stage = data.stage; options = data.options || []; contract = data.contract || []; loaded = true; render();
+    }
   } catch (e) { /* انقطاع مؤقت: نحاول بعد 3 ثوانٍ */ }
 }
-let loaded = false;
+let loaded = false, lastSig = "";
 function listen() { setInterval(loadState, 3000); }
 
 // ---------- بناء أزرار المقياس 1-5 ----------
@@ -150,8 +168,7 @@ $("#v-form").addEventListener("submit", async e => {
   const btn = $("#btnSend"); btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
 
   // رمز عشوائي يبقى في هذا المتصفح: إن ضغط الطالب مرتين لا يُقبل إلا مرة (قيد unique في القاعدة)
-  let token = localStorage.getItem(KEY_TOKEN);
-  if (!token) { token = crypto.randomUUID(); localStorage.setItem(KEY_TOKEN, token); }
+  const token = getToken();
 
   const d = collect();
   // لا نرسل الاسم إلا إذا اختار "نعم"
@@ -179,6 +196,65 @@ $("#v-form").addEventListener("submit", async e => {
   }
   wantForm = false; show("v-done");
 });
+
+// ---------- المرحلة 1: كلمة واحدة ----------
+async function post(path, body) {   // إرسال عام: يرجع "ok" أو "closed" أو "fail"
+  try {
+    const r = await fetch(HR + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (r.status === 409) return "closed";
+    return r.ok ? "ok" : "fail";
+  } catch (e) { return "fail"; }
+}
+function say(id, t) { const m = $(id); m.textContent = t; m.classList.remove("hidden"); }
+$("#btnWord").onclick = async () => {
+  const w = $("#wordIn").value.replace(/\s+/g, " ").trim();
+  if (!w) return say("#wordMsg", "اكتب كلمة واحدة.");
+  const b = $("#btnWord"); b.disabled = true;
+  const r = await post("/word", { s: sessionId, token: getToken(), word: w });
+  b.disabled = false;
+  if (r === "closed") return say("#wordMsg", "انتهى وقت هذه الخطوة.");
+  if (r !== "ok") return say("#wordMsg", "لم يصل الإرسال، أعد المحاولة.");
+  localStorage.setItem(KEY_WORD, "1"); render();
+};
+$("#wordIn").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("#btnWord").click(); } });
+
+// ---------- المرحلة 4: التصويت (حتى 3 بنود) ----------
+function buildVoteList() {
+  const box = $("#voteList"); if (box.dataset.sig === JSON.stringify(options)) return;   // لا نعيد البناء إن لم تتغير البنود
+  box.dataset.sig = JSON.stringify(options); box.textContent = "";
+  options.forEach(o => {
+    const lab = el("label"), cb = document.createElement("input");
+    cb.type = "checkbox"; cb.value = o.id; lab.append(cb, document.createTextNode(o.label)); box.appendChild(lab);
+  });
+}
+$("#voteList").addEventListener("change", e => {
+  const on = $$("#voteList input:checked");
+  if (on.length > 3) { e.target.checked = false; say("#voteMsg", "الحد الأقصى 3 بنود."); }
+  else $("#voteMsg").classList.add("hidden");
+  $("#btnVote").disabled = $$("#voteList input:checked").length === 0;
+});
+$("#btnVote").onclick = async () => {
+  const ids = $$("#voteList input:checked").map(c => +c.value);
+  if (!ids.length) return;
+  const b = $("#btnVote"); b.disabled = true;
+  const r = await post("/vote", { s: sessionId, token: getToken(), options: ids });
+  if (r === "closed") { b.disabled = false; return say("#voteMsg", "انتهى وقت التصويت."); }
+  if (r !== "ok") { b.disabled = false; return say("#voteMsg", "لم يصل الإرسال، أعد المحاولة."); }
+  localStorage.setItem(KEY_VOTE, "1"); render();
+};
+
+// ---------- المرحلة 5: الالتزام والموافقة على العقد ----------
+function buildContract() {
+  const ol = $("#contractList"); ol.textContent = "";
+  contract.forEach(t => ol.appendChild(el("li", "", t)));
+}
+$("#btnCommit").onclick = async () => {
+  const b = $("#btnCommit"); b.disabled = true;
+  const r = await post("/commit", { s: sessionId, token: getToken(), pledge: $("#pledgeIn").value.trim(), agreed: true });
+  if (r === "closed") { b.disabled = false; return say("#commitMsg", "انتهى وقت هذه الخطوة."); }
+  if (r !== "ok") { b.disabled = false; return say("#commitMsg", "لم يصل الإرسال، أعد المحاولة."); }
+  localStorage.setItem(KEY_COMMIT, "1"); render();
+};
 
 // ---------- التشغيل ----------
 (async function init() {
