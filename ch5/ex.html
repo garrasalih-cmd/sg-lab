@@ -1,0 +1,33 @@
+<div class="pl"><h2>تمارين — الفصل 5: المتغيّرات والعوامل المنطقية</h2><p class="small">فكّر قبل أن تفتح الحل. اضغط على «إظهار الحل» بعد المحاولة.</p><details><summary><span class="qn">1.</span> ما المتغير (Variable)؟</summary><div class="ans">أداة لحفظ معلومة (رقم) في الذاكرة وتغييرها متى شئنا، مثل صندوق عليه اسم.</div></details><details><summary><span class="qn">2.</span> ما لون قسم المتغيرات في Tinkercad؟</summary><div class="ans">الوردي (Pink).</div></details><details><summary><span class="qn">3.</span> كيف نصنع متغيرًا جديدًا؟</summary><div class="ans">قسم Variables ← Create variable ← نكتب الاسم (مثلًا counter) ← OK.</div></details><details><summary><span class="qn">4.</span> ما الفرق بين <code>set counter to 0</code> و<code>change counter by 1</code>؟</summary><div class="ans">الأولى تضع قيمة محددة، والثانية تزيد القيمة الحالية 1.</div></details><details><summary><span class="qn">5.</span> أين نجد أدوات المقارنة (&lt;، &gt;، =)؟ وما لونها؟</summary><div class="ans">في قسم Math (الرياضيات)، كتل خضراء.</div></details><details><summary><span class="qn">6.</span> ما نتيجة المقارنة <code>6 &gt; 5</code>؟ ونتيجة <code>3 &gt; 5</code>؟</summary><div class="ans">صح (True) في الأولى، وخطأ (False) في الثانية.</div></details><details><summary><span class="qn">7.</span> في مشروع العدّاد: متى يضيء الـ LED؟</summary><div class="ans">عندما يصبح العدّاد أكبر من 5، أي عند الضغطة السادسة.</div></details><details><summary><span class="qn">8.</span> ماذا نغيّر لكي لا يضيء الـ LED إلا بعد 11 ضغطة؟</summary><div class="ans">نغيّر الرقم 5 في كتلة المقارنة إلى 10.</div></details><details><summary><span class="qn">9.</span> أين تظهر الكلمات التي نطبعها بكتلة print؟</summary><div class="ans">في نافذة Serial Monitor أسفل الشاشة.</div></details><details><summary><span class="qn">10.</span> الكلمات لا تظهر في Serial Monitor. اذكر حلًّا.</summary><div class="ans">استخدم كتلة <code>print to serial monitor</code> الصحيحة وافتح النافذة أثناء التشغيل.</div></details><details><summary><span class="qn">11.</span> العدّاد يقفز أكثر من 1 في ضغطة واحدة. لماذا؟ وما الحل؟</summary><div class="ans">الحلقة تعمل بسرعة كبيرة وتقرأ الزر مرات كثيرة أثناء الضغطة؛ نضيف <code>wait 0.3</code> بعد الزيادة.</div></details><details><summary><span class="qn">12.</span> تحدٍّ: كيف نجعل العدّاد يعود إلى الصفر بعد الرقم 10؟</summary><div class="ans">نضيف شرطًا: إذا counter &gt; 10 فاجعل <code>set counter to 0</code>.</div></details></div>
+<style>
+.pl{direction:rtl;text-align:right;font-family:inherit;background:#fff;color:#1b2430;border-radius:14px;padding:18px 16px;line-height:1.75;font-size:.97rem;max-width:980px;margin:0 auto}
+.pl *{box-sizing:border-box}
+.pl .logo{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #c94b2b;padding-bottom:10px;margin-bottom:14px;flex-wrap:wrap}
+.pl .logo img{height:64px;width:auto;display:block}
+.pl .logo .org{font-size:.8rem;color:#5b6675;line-height:1.5}
+.pl h2{font-size:1.25rem;margin:6px 0 4px;color:#7a1038}
+.pl h3{font-size:1.05rem;margin:18px 0 6px;color:#0b4f8a;border-right:5px solid #e8602c;padding-right:8px}
+.pl h4{font-size:.98rem;margin:12px 0 4px;color:#333}
+.pl p{margin:5px 0}
+.pl ul,.pl ol{margin:5px 0;padding-right:22px}
+.pl li{margin:2px 0}
+.pl table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem;display:block;overflow-x:auto}
+.pl th,.pl td{border:1px solid #cfd6df;padding:6px 8px;vertical-align:top}
+.pl th{background:#eaf1f8;color:#0b3a66}
+.pl tr:nth-child(even) td{background:#fafbfc}
+.pl .meta td:first-child{background:#fdf1ec;font-weight:700;white-space:nowrap;width:1%}
+.pl code{direction:ltr;unicode-bidi:embed;background:#eef2f6;border-radius:5px;padding:0 5px;font-family:Consolas,Menlo,monospace;font-size:.88em}
+.pl pre.code{direction:ltr;unicode-bidi:plaintext;text-align:left;background:#0f1b2b;color:#d6e6ff;border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.55;margin:8px 0;white-space:pre}
+.pl .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.pl .flow span{background:#e8f3ff;border:1.5px solid #3b82c4;color:#0b3a66;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.88rem}
+.pl .flow i{font-style:normal;color:#c94b2b;font-weight:900}
+.pl .note{background:#fff7e0;border-right:5px solid #f0b429;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .warn{background:#fdeaea;border-right:5px solid #d93a3a;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .ok{background:#e9f8ee;border-right:5px solid #2e9e5b;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .tag{display:inline-block;background:#7a1038;color:#fff;border-radius:999px;padding:0 9px;font-size:.78rem;margin-left:6px}
+.pl .small{font-size:.82rem;color:#5b6675}
+.pl details{border:1px solid #cfd6df;border-radius:8px;margin:6px 0;padding:6px 10px;background:#fafbfc}
+.pl summary{cursor:pointer;font-weight:700;color:#0b3a66}
+.pl .qn{font-weight:700;color:#7a1038}
+.pl .ans{background:#e9f8ee;border-radius:6px;padding:5px 8px;margin-top:5px}
+</style>

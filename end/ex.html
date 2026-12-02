@@ -1,0 +1,33 @@
+<div class="pl"><h2>تمارين — ختام الدورة: اختبار شامل (الفصول 1–8)</h2><p class="small">فكّر قبل أن تفتح الحل. اضغط على «إظهار الحل» بعد المحاولة.</p><details><summary><span class="qn">1.</span> اذكر ثلاث قطع أساسية استخدمناها وفائدة كل منها.</summary><div class="ans">LED يضيء، مقاومة تحميه، لوح توصيل يربط القطع (وأمثلة أخرى: Piezo للصوت، Servo للحركة).</div></details><details><summary><span class="qn">2.</span> ما الفرق بين المدخل والمخرج الرقمي؟ أعطِ مثالًا لكل منهما.</summary><div class="ans">المخرج: Arduino يعطي (LED). المدخل: Arduino يقرأ (زر).</div></details><details><summary><span class="qn">3.</span> لماذا نحتاج مقاومة سحب مع الزر؟</summary><div class="ans">لتعطي قراءة 0 واضحة عند عدم الضغط ونمنع التشويش.</div></details><details><summary><span class="qn">4.</span> ما هو المتغير؟ أعطِ مثالًا من الدروس.</summary><div class="ans">مكان لحفظ قيمة تتغير، مثل counter أو Light أو ToneValue.</div></details><details><summary><span class="qn">5.</span> ما نطاق قراءة <code>read analog pin</code>؟ وماذا يمثل؟</summary><div class="ans">0–1023، تمثل 0–5V.</div></details><details><summary><span class="qn">6.</span> لماذا يوصَل LDR مع مقاومة 10kΩ؟</summary><div class="ans">ليحوّل تغيّر المقاومة إلى تغيّر جهد (مقسّم جهد).</div></details><details><summary><span class="qn">7.</span> كيف نجعل الزمّار يصدر صوتًا أحدّ؟</summary><div class="ans">نرفع قيمة النغمة (التردد).</div></details><details><summary><span class="qn">8.</span> ما هو PWM؟ وما المنافذ الداعمة له؟</summary><div class="ans">تعديل عرض النبضة لتغيير متوسط الجهد؛ المنافذ 3, 5, 6, 9, 10, 11.</div></details><details><summary><span class="qn">9.</span> ما مجال زاوية السيرفو SG90؟</summary><div class="ans">0 إلى 180 درجة.</div></details><details><summary><span class="qn">10.</span> صف مشروعًا تجمع فيه مدخلًا ومخرجًا وشرطًا.</summary><div class="ans">مثال: إذا قلّ الضوء (LDR) أضئ LED وشغّل الزمّار.</div></details></div>
+<style>
+.pl{direction:rtl;text-align:right;font-family:inherit;background:#fff;color:#1b2430;border-radius:14px;padding:18px 16px;line-height:1.75;font-size:.97rem;max-width:980px;margin:0 auto}
+.pl *{box-sizing:border-box}
+.pl .logo{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #c94b2b;padding-bottom:10px;margin-bottom:14px;flex-wrap:wrap}
+.pl .logo img{height:64px;width:auto;display:block}
+.pl .logo .org{font-size:.8rem;color:#5b6675;line-height:1.5}
+.pl h2{font-size:1.25rem;margin:6px 0 4px;color:#7a1038}
+.pl h3{font-size:1.05rem;margin:18px 0 6px;color:#0b4f8a;border-right:5px solid #e8602c;padding-right:8px}
+.pl h4{font-size:.98rem;margin:12px 0 4px;color:#333}
+.pl p{margin:5px 0}
+.pl ul,.pl ol{margin:5px 0;padding-right:22px}
+.pl li{margin:2px 0}
+.pl table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem;display:block;overflow-x:auto}
+.pl th,.pl td{border:1px solid #cfd6df;padding:6px 8px;vertical-align:top}
+.pl th{background:#eaf1f8;color:#0b3a66}
+.pl tr:nth-child(even) td{background:#fafbfc}
+.pl .meta td:first-child{background:#fdf1ec;font-weight:700;white-space:nowrap;width:1%}
+.pl code{direction:ltr;unicode-bidi:embed;background:#eef2f6;border-radius:5px;padding:0 5px;font-family:Consolas,Menlo,monospace;font-size:.88em}
+.pl pre.code{direction:ltr;unicode-bidi:plaintext;text-align:left;background:#0f1b2b;color:#d6e6ff;border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.55;margin:8px 0;white-space:pre}
+.pl .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.pl .flow span{background:#e8f3ff;border:1.5px solid #3b82c4;color:#0b3a66;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.88rem}
+.pl .flow i{font-style:normal;color:#c94b2b;font-weight:900}
+.pl .note{background:#fff7e0;border-right:5px solid #f0b429;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .warn{background:#fdeaea;border-right:5px solid #d93a3a;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .ok{background:#e9f8ee;border-right:5px solid #2e9e5b;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .tag{display:inline-block;background:#7a1038;color:#fff;border-radius:999px;padding:0 9px;font-size:.78rem;margin-left:6px}
+.pl .small{font-size:.82rem;color:#5b6675}
+.pl details{border:1px solid #cfd6df;border-radius:8px;margin:6px 0;padding:6px 10px;background:#fafbfc}
+.pl summary{cursor:pointer;font-weight:700;color:#0b3a66}
+.pl .qn{font-weight:700;color:#7a1038}
+.pl .ans{background:#e9f8ee;border-radius:6px;padding:5px 8px;margin-top:5px}
+</style>

@@ -1,0 +1,33 @@
+<div class="pl"><h2>تمارين — الفصل 2: لوح التوصيل (Breadboard) ومصابيح LED</h2><p class="small">فكّر قبل أن تفتح الحل. اضغط على «إظهار الحل» بعد المحاولة.</p><details><summary><span class="qn">1.</span> ما فائدة لوح التوصيل (Breadboard)؟</summary><div class="ans">ربط القطع وتكوين الدائرة دون لحام.</div></details><details><summary><span class="qn">2.</span> ماذا نسمّي عملية تثبيت القطعة بالأبد بمعدن ساخن؟</summary><div class="ans">اللحام (Soldering). لوح التوصيل لا يحتاجه.</div></details><details><summary><span class="qn">3.</span> ما معنى أن الخطين الجانبيين أحمر وأسود؟</summary><div class="ans">الأحمر (+) للطاقة (VCC/5V) والأسود (−) للأرضي (GND).</div></details><details><summary><span class="qn">4.</span> أي ثقوب متصلة كهربائيًا: الثقوب في العمود نفسه أم في الصف الأفقي نفسه؟</summary><div class="ans">ثقوب العمود الواحد (5 ثقوب رأسية) متصلة. الفاصل في المنتصف يفصل النصفين.</div></details><details><summary><span class="qn">5.</span> كيف نميّز ساقَي الـ LED؟ وأيهما يتجه نحو (+)؟</summary><div class="ans">الطويلة (+ أنود) نحو الطاقة، والقصيرة (− كاثود) نحو GND.</div></details><details><summary><span class="qn">6.</span> لماذا نضع مقاومة (Resistor) مع الـ LED؟</summary><div class="ans">تقلّل التيار فتحمي الـ LED من الاحتراق.</div></details><details><summary><span class="qn">7.</span> ماذا يحدث في المحاكاة إذا نسينا المقاومة؟</summary><div class="ans">يحترق/ينفجر الـ LED ويظهر تحذير.</div></details><details><summary><span class="qn">8.</span> ماذا يحدث إذا عكسنا اتجاه الـ LED؟ وما الحل؟</summary><div class="ans">لا يضيء. الحل: اقلبه بحيث تتجه الساق الطويلة إلى (+).</div></details><details><summary><span class="qn">9.</span> رتّب: (أ) تشغيل المحاكاة (ب) توصيل الدائرة (ج) سحب المكوّنات (د) الدخول إلى Tinkercad.</summary><div class="ans">د ← ج ← ب ← أ.</div></details><details><summary><span class="qn">10.</span> احسب مقاومة LED أحمر (Vf = 2V) على 5V بتيار 15mA. أي قيمة قياسية نختار؟</summary><div class="ans">R = (5−2)/0.015 = 200Ω ← نختار 220Ω.</div></details><details><summary><span class="qn">11.</span> الدائرة جاهزة لكن الـ LED لا يضيء، والـ LED في اتجاهه الصحيح. اذكر سببين محتملين.</summary><div class="ans">القطعتان في عمودين مختلفين (دائرة مفتوحة)، أو سلك الأرضي (−) غير موصول.</div></details><details><summary><span class="qn">12.</span> تحدٍّ: ابنِ دائرة بمصباحين (أحمر وأخضر). كم مقاومة تحتاج؟ ولماذا؟</summary><div class="ans">مقاومتان: لكل LED مقاومته الخاصة لحمايته.</div></details></div>
+<style>
+.pl{direction:rtl;text-align:right;font-family:inherit;background:#fff;color:#1b2430;border-radius:14px;padding:18px 16px;line-height:1.75;font-size:.97rem;max-width:980px;margin:0 auto}
+.pl *{box-sizing:border-box}
+.pl .logo{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px solid #c94b2b;padding-bottom:10px;margin-bottom:14px;flex-wrap:wrap}
+.pl .logo img{height:64px;width:auto;display:block}
+.pl .logo .org{font-size:.8rem;color:#5b6675;line-height:1.5}
+.pl h2{font-size:1.25rem;margin:6px 0 4px;color:#7a1038}
+.pl h3{font-size:1.05rem;margin:18px 0 6px;color:#0b4f8a;border-right:5px solid #e8602c;padding-right:8px}
+.pl h4{font-size:.98rem;margin:12px 0 4px;color:#333}
+.pl p{margin:5px 0}
+.pl ul,.pl ol{margin:5px 0;padding-right:22px}
+.pl li{margin:2px 0}
+.pl table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.9rem;display:block;overflow-x:auto}
+.pl th,.pl td{border:1px solid #cfd6df;padding:6px 8px;vertical-align:top}
+.pl th{background:#eaf1f8;color:#0b3a66}
+.pl tr:nth-child(even) td{background:#fafbfc}
+.pl .meta td:first-child{background:#fdf1ec;font-weight:700;white-space:nowrap;width:1%}
+.pl code{direction:ltr;unicode-bidi:embed;background:#eef2f6;border-radius:5px;padding:0 5px;font-family:Consolas,Menlo,monospace;font-size:.88em}
+.pl pre.code{direction:ltr;unicode-bidi:plaintext;text-align:left;background:#0f1b2b;color:#d6e6ff;border-radius:10px;padding:10px 12px;overflow-x:auto;font-size:.85rem;line-height:1.55;margin:8px 0;white-space:pre}
+.pl .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.pl .flow span{background:#e8f3ff;border:1.5px solid #3b82c4;color:#0b3a66;border-radius:10px;padding:6px 10px;font-weight:700;font-size:.88rem}
+.pl .flow i{font-style:normal;color:#c94b2b;font-weight:900}
+.pl .note{background:#fff7e0;border-right:5px solid #f0b429;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .warn{background:#fdeaea;border-right:5px solid #d93a3a;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .ok{background:#e9f8ee;border-right:5px solid #2e9e5b;border-radius:8px;padding:8px 10px;margin:8px 0}
+.pl .tag{display:inline-block;background:#7a1038;color:#fff;border-radius:999px;padding:0 9px;font-size:.78rem;margin-left:6px}
+.pl .small{font-size:.82rem;color:#5b6675}
+.pl details{border:1px solid #cfd6df;border-radius:8px;margin:6px 0;padding:6px 10px;background:#fafbfc}
+.pl summary{cursor:pointer;font-weight:700;color:#0b3a66}
+.pl .qn{font-weight:700;color:#7a1038}
+.pl .ans{background:#e9f8ee;border-radius:6px;padding:5px 8px;margin-top:5px}
+</style>
