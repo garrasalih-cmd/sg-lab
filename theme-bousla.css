@@ -59,7 +59,7 @@ html body .sg-btn.adm{border-color:rgba(251,191,36,.55);color:var(--edu)}
 .calm-subj:hover,.calm-choice:hover,.start-card:hover,.play-card:hover,.lp-card:hover,.wk-card:hover,.field-card:hover,
 .calm-subj:focus-visible,.calm-choice:focus-visible,.start-card:focus-visible{transform:translateY(-3px)!important;box-shadow:0 14px 32px -12px color-mix(in srgb,var(--c,#38BDF8) 70%,transparent)}
 .calm-subj:active,.calm-choice:active,.start-card:active,.play-card:active{transform:translateY(0) scale(.985)!important}
-.calm-choice{--c:var(--g11)}.calm-choice .ic{background:color-mix(in srgb,var(--c) 18%,transparent)!important;color:var(--c)}
+
 
 /* التبويبات والأزرار: عادي / مرور / نشط */
 .ardt-btn,.ach-btn,.subtabs button,.subtabs a,.grade-tabs button,.calm-more-btn,.tab,.tab-btn{transition:transform .2s var(--bs-ease),box-shadow .2s,background .2s,border-color .2s!important}
@@ -116,3 +116,25 @@ html body .sg-btn.adm{border-color:rgba(251,191,36,.55);color:var(--edu)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(56,189,248,.8)}
 .btn-ghost{border:1px solid rgba(56,189,248,.45)!important;border-radius:12px;transition:transform .2s var(--bs-ease),background .2s,border-color .2s}
 .btn-ghost:hover{transform:translateY(-2px);background:rgba(56,189,248,.12);border-color:#38BDF8!important}
+
+/* ===== الشاشات بعد اختيار الصف: اختيار المسار، المواد، شريط الصف، الرجوع ===== */
+.calm-choose h3{background:linear-gradient(90deg,var(--c,#38BDF8),#2DD4BF);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.calm-choices>.calm-choice{border:1.5px solid color-mix(in srgb,var(--c,#38BDF8) 55%,transparent)!important;border-inline-start:5px solid var(--c,#38BDF8)!important;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--c,#38BDF8) 15%,transparent),transparent 62%),rgba(17,24,39,.75)!important;
+  box-shadow:0 12px 30px -16px color-mix(in srgb,var(--c,#38BDF8) 60%,transparent)}
+.calm-choices>.calm-choice:nth-child(2){--c:#2DD4BF}
+.calm-choice:hover,.calm-choice:focus-visible{border-color:var(--c,#38BDF8)!important;box-shadow:0 16px 36px -12px color-mix(in srgb,var(--c,#38BDF8) 75%,transparent)}
+.calm-choice b{color:#fff}
+.calm-choice .ic{background:color-mix(in srgb,var(--c,#38BDF8) 20%,transparent)!important;color:var(--c,#38BDF8)!important;box-shadow:0 0 18px -4px var(--c,#38BDF8)}
+.calm-art{border-color:color-mix(in srgb,var(--c,#38BDF8) 40%,transparent)!important}
+.calm-back{display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#38BDF8) 50%,transparent);
+  background:color-mix(in srgb,var(--c,#38BDF8) 10%,rgba(17,24,39,.7));color:var(--text);padding:7px 16px;font:inherit;font-weight:700;cursor:pointer;
+  transition:transform .2s var(--bs-ease),background .2s,color .2s,box-shadow .2s}
+.calm-back:hover,.calm-back:focus-visible{transform:translateY(-2px);background:var(--c,#38BDF8);color:#04141c;box-shadow:0 8px 20px -8px var(--c,#38BDF8)}
+.calm-shared h5{color:var(--c,#38BDF8)}
+.subpanel h4{color:color-mix(in srgb,var(--c,#38BDF8) 75%,#fff)}
+.calm-gbar a,.calm-gbar button{border-radius:999px;border:1px solid color-mix(in srgb,var(--c,#38BDF8) 45%,transparent);background:color-mix(in srgb,var(--c,#38BDF8) 9%,rgba(17,24,39,.7));
+  transition:transform .2s var(--bs-ease),box-shadow .2s,background .2s}
+.calm-gbar a:hover,.calm-gbar button:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px var(--c,#38BDF8)}
+.calm-gbar .active,.calm-gbar [aria-current]{background:linear-gradient(135deg,var(--c,#2DD4BF),color-mix(in srgb,var(--c,#38BDF8) 55%,#2DD4BF));color:#04141c;font-weight:800}
+.calm-hub h3,.calm-hub h4{color:color-mix(in srgb,var(--c,#38BDF8) 75%,#fff)}
