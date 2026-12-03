@@ -11,7 +11,7 @@
 }
 html body{background:var(--bs-bg)}
 /* خلفية نقاط خفيفة تتحرك بلطف (transform فقط = سلسة على الجوال) */
-html body::before{content:"";position:fixed;inset:-32px;z-index:0;pointer-events:none;
+html body::before{content:"";position:fixed;inset:-32px;z-index:-1;pointer-events:none;
   background-image:radial-gradient(rgba(56,189,248,.20) 1.2px,transparent 1.6px);background-size:32px 32px;
   -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 30%,transparent 80%);
   animation:bs-drift 40s linear infinite}
