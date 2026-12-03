@@ -27,7 +27,7 @@ html body #navbar .nav-links a.active{background:var(--grad);color:#04141c!impor
 
 /* ---------- صف «دخول + اللغة»: نفس الحجم والشكل ---------- */
 html body .sg-user{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
-html body .sg-btn,html body #lang-switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;margin:0;padding:6px 14px;border-radius:999px;font:inherit;font-size:.86rem;font-weight:700;line-height:1;color:var(--text);background:rgba(17,24,39,.75);border:1px solid rgba(56,189,248,.35);cursor:pointer;white-space:nowrap;text-decoration:none;transition:transform .2s var(--bs-ease),box-shadow .2s,border-color .2s,background .2s}
+html body .sg-btn,html body #lang-switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;height:38px;min-height:38px;margin:0;padding:0 16px;border-radius:999px;font:inherit;font-size:.86rem;font-weight:700;line-height:1;color:var(--text);background:rgba(17,24,39,.75);border:1px solid rgba(56,189,248,.35);cursor:pointer;white-space:nowrap;text-decoration:none;transition:transform .2s var(--bs-ease),box-shadow .2s,border-color .2s,background .2s}
 html body .sg-btn:hover,html body #lang-switch:hover,html body .sg-btn:focus-visible,html body #lang-switch:focus-visible{transform:translateY(-2px);border-color:#38BDF8;color:#fff;box-shadow:0 8px 20px -6px rgba(56,189,248,.65)}
 html body .sg-btn:active,html body #lang-switch:active{transform:translateY(0) scale(.97)}
 html body .sg-user>a.sg-btn[href*="login"]{background:var(--grad);color:#04141c;border-color:transparent}
@@ -78,7 +78,7 @@ html body .sg-btn.adm{border-color:rgba(251,191,36,.55);color:var(--edu)}
 .calm-subj:nth-child(n+6),.start-card:nth-child(n+6),.ardt-btn:nth-child(n+6){animation-delay:.35s}
 
 /* ---------- جوال ---------- */
-@media(max-width:900px){html body .sg-user{flex:1 1 100%;justify-content:flex-start}html body .sg-btn,html body #lang-switch{flex:1 1 0;min-height:40px}}
+@media(max-width:900px){html body .sg-user{flex:1 1 100%;justify-content:flex-start}html body .sg-btn,html body #lang-switch{flex:1 1 0;height:42px;min-height:42px}}
 @media(hover:none){.calm-gcard:hover,.calm-subj:hover,.start-card:hover{transform:none}}
 
 /* ---------- تقليل الحركة ---------- */
