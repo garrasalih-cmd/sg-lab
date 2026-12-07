@@ -1,0 +1,28 @@
+<div class="gb-pgwrap"><div class="gb-pg sample" dir="rtl" lang="he"><div class="ribbon">דוגמה / مثال</div><div class="logo"><img src="g12book/logo/school-logo.png" alt="עתיד אלמג'ד المجد"></div><h2 class="c">מימוש תוכנה</h2><h3>טבלת פונקציות</h3><table class=""><tr><th>שם הפונקציה</th><th>תפקיד</th><th>מקבלת</th><th>מחזירה</th></tr><tr><td>setup()</td><td>אתחול הרגליים והתקשורת, פעם אחת</td><td>לא כלום</td><td>לא כלום</td></tr><tr><td>loop()</td><td>הלולאה הראשית שחוזרת תמיד</td><td>לא כלום</td><td>לא כלום</td></tr><tr><td>readDistanceCm()</td><td>מדידת מרחק בעזרת החיישן</td><td>לא כלום</td><td>float (cm)</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table><h3>קוד התוכנית</h3><pre class="code" dir="ltr"> 1  const int TRIG_PIN = 9;    // output: starts the measurement
+ 2  const int ECHO_PIN = 10;   // input: pulse width = travel time
+ 3  const int BUZZER_PIN = 8;  // output: alarm
+ 4  
+ 5  float readDistanceCm() {
+ 6    digitalWrite(TRIG_PIN, LOW);            // clean start
+ 7    delayMicroseconds(2);
+ 8    digitalWrite(TRIG_PIN, HIGH);           // 10 us trigger pulse
+ 9    delayMicroseconds(10);
+10    digitalWrite(TRIG_PIN, LOW);
+11    long t = pulseIn(ECHO_PIN, HIGH, 30000); // echo time in us (timeout 30 ms)
+12    if (t == 0) return -1;                   // no echo
+13    return t * 0.0343 / 2;                   // sound speed, go and return
+14  }
+15  
+16  void setup() {
+17    pinMode(TRIG_PIN, OUTPUT);
+18    pinMode(ECHO_PIN, INPUT);
+19    pinMode(BUZZER_PIN, OUTPUT);
+20    Serial.begin(9600);                      // for debugging
+21  }
+22  
+23  void loop() {
+24    float d = readDistanceCm();
+25    Serial.println(d);
+26    digitalWrite(BUZZER_PIN, d &gt; 0 &amp;&amp; d &lt; 20); // alarm below 20 cm
+27    delay(200);
+28  }</pre><h3>הסבר פקודות</h3><table class=""><tr><th>פקודה</th><th>הסבר</th></tr><tr><td>pinMode</td><td>מגדיר רגל כקלט או כפלט</td></tr><tr><td>digitalWrite</td><td>כותב HIGH או LOW לרגל</td></tr><tr><td>pulseIn</td><td>מודד משך פולס במיקרו-שניות</td></tr><tr><td>delay</td><td>המתנה במילישניות</td></tr></table><p class="gb-pgtip">💡 مثال للعرض فقط. في كتابك ضع كودك أنت: نص مرقّم ومعلّق، والكود المطبوع هو نفسه المرفوع على اللوحة.</p></div></div>
